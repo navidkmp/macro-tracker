@@ -6,6 +6,7 @@ A simple nutrition tracking dashboard built with Django. Track your daily food i
 ---
 
   ![Home page](screenshots/Micro-Tracker.webp)
+  ![Home page](screenshots/Micro-Tracker1.webp)
 
 ---
 
