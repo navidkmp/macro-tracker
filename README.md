@@ -3,6 +3,12 @@
 
 A simple nutrition tracking dashboard built with Django. Track your daily food intake, monitor calories, and view macronutrient breakdowns through a clean and modern interface.
 
+---
+
+  ![Home page](screenshots/Micro-Tracker.webp)
+
+---
+
 ## Features
 
 - Add and manage food items
