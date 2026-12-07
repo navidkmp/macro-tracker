@@ -218,6 +218,65 @@
             </div>
         </div>
     </section>
+    <!-- CREATE YOUR OWN FOOD -->
+    <section id="my-foods" class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:items-start mt-6">
+        <div class="card p-5 md:p-6 lg:col-span-2">
+            <h3 class="font-bold text-lg">Create your own food</h3>
+            <p class="muted text-xs mt-1 mb-6">Only you can see and use the foods you add (values per serving).</p>
+            <form method="post" action="{% url 'main:add_food' %}">
+                {% csrf_token %}
+                {% if food_form.non_field_errors %}
+                    <p class="field-error mb-4">{{ food_form.non_field_errors.0 }}</p>
+                {% endif %}
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="col-span-2">
+                        <label class="field-label" for="id_name">FOOD NAME</label>
+                        <input class="field" type="text" name="name" id="id_name" maxlength="100" required placeholder="e.g. Chicken breast" value="{{ food_form.name.value|default:'' }}">
+                        {% for e in food_form.name.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+                    </div>
+                    <div>
+                        <label class="field-label" for="id_calories">CALORIES</label>
+                        <input class="field" type="number" name="calories" id="id_calories" min="0" max="100000" step="any" required value="{{ food_form.calories.value|default:'' }}">
+                        {% for e in food_form.calories.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+                    </div>
+                    <div>
+                        <label class="field-label" for="id_carbs">CARBS (g)</label>
+                        <input class="field" type="number" name="carbs" id="id_carbs" min="0" max="100000" step="any" required value="{{ food_form.carbs.value|default:'' }}">
+                        {% for e in food_form.carbs.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+                    </div>
+                    <div>
+                        <label class="field-label" for="id_proteins">PROTEIN (g)</label>
+                        <input class="field" type="number" name="proteins" id="id_proteins" min="0" max="100000" step="any" required value="{{ food_form.proteins.value|default:'' }}">
+                        {% for e in food_form.proteins.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+                    </div>
+                    <div>
+                        <label class="field-label" for="id_fats">FATS (g)</label>
+                        <input class="field" type="number" name="fats" id="id_fats" min="0" max="100000" step="any" required value="{{ food_form.fats.value|default:'' }}">
+                        {% for e in food_form.fats.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+                    </div>
+                </div>
+                <button type="submit" class="add-btn mt-6">+ Save Food</button>
+            </form>
+        </div>
+        <div class="card p-5 md:p-6 self-start h-fit w-full">
+            <h3 class="font-bold text-lg">My foods</h3>
+            <p class="muted text-xs mt-1 mb-4">Foods you created ({{ my_foods|length }}/{{ max_foods }})</p>
+            {% for food in my_foods %}
+                <div class="my-food-row">
+                    <div class="min-w-0">
+                        <p class="font-semibold text-sm break-words">{{ food.name }}</p>
+                        <p class="muted text-xs">{{ food.calories }} kcal · C {{ food.carbs }} · P {{ food.proteins }} · F {{ food.fats }}</p>
+                    </div>
+                    <form method="post" action="{% url 'main:delete_food' food.id %}" onsubmit="return confirm('Delete this food and its log entries?');">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-link">Delete</button>
+                    </form>
+                </div>
+            {% empty %}
+                <p class="muted text-sm">You haven't created any foods yet.</p>
+            {% endfor %}
+        </div>
+    </section>
     <!-- FOOTER -->
     <footer class="text-center muted text-xs py-8 mt-6">
         MICRO TRACKER · built By

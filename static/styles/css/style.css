@@ -313,3 +313,51 @@ body {
     background: #34445d;
     border-radius: 10px;
 }
+
+
+/* CUSTOM FOOD FORM */
+
+.field-label {
+    display: block;
+    color: #a1afc3;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    margin-bottom: 8px;
+}
+
+.field {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    background: #172337;
+    border: 1px solid #34445d;
+    border-radius: 11px;
+    color: #f1f5f9;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.field:focus {
+    outline: none;
+    border-color: #a3e635;
+}
+
+.field-error {
+    color: #fb7185;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.my-food-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #202d40;
+}
+
+.my-food-row:last-child {
+    border-bottom: none;
+}
