@@ -89,11 +89,8 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+
 ```
-
-## Pay Attention!!!!!!
-
-you have to create a superuser after migrate!
 
 ## Purpose
 
